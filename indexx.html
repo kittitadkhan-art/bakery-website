@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farine Bakery | ฟารีน เบเกอรี่</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fdf6ec;
+      --brown: #5c3d2e;
+      --gold: #c8974a;
+      --rose: #e8c4b8;
+      --dark: #2a1a10;
+      --text: #3d2b1f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ───── NAV ───── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(253,246,236,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(200,151,74,0.25);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--brown); letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--brown);
+      font-size: 0.9rem; letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ───── HERO ───── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 60px;
+      animation: fadeUp 1s ease both;
+    }
+    .hero-tag {
+      font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1; color: var(--brown);
+      margin-bottom: 16px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 1rem; line-height: 1.8; color: #7a5c4a;
+      max-width: 420px; margin-bottom: 40px;
+    }
+    .btn {
+      display: inline-block; padding: 14px 36px;
+      background: var(--brown); color: var(--cream);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.85rem; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn:hover { background: var(--gold); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--brown);
+      border: 1.5px solid var(--brown); margin-left: 16px;
+    }
+    .btn-outline:hover { background: var(--brown); color: var(--cream); }
+
+    .hero-visual {
+      position: relative; overflow: hidden;
+      background: var(--rose);
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, #f7e0ce 0%, var(--rose) 70%);
+    }
+    .hero-emoji {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14rem;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 30px 40px rgba(92,61,46,0.2));
+    }
+
+    /* ───── SECTION SHARED ───── */
+    section { padding: 100px 60px; }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      color: var(--brown); margin-bottom: 50px; line-height: 1.2;
+    }
+
+    /* ───── MENU ───── */
+    #menu { background: #fff8f2; }
+    .menu-tabs {
+      display: flex; gap: 8px; margin-bottom: 50px; flex-wrap: wrap;
+    }
+    .tab {
+      padding: 10px 24px; border: 1.5px solid var(--rose);
+      background: transparent; cursor: pointer;
+      font-family: 'Sarabun', sans-serif; font-size: 0.85rem;
+      color: var(--brown); letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    .tab.active, .tab:hover {
+      background: var(--brown); color: var(--cream); border-color: var(--brown);
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      background: var(--cream); border: 1px solid rgba(200,151,74,0.2);
+      padding: 0; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(92,61,46,0.12); }
+    .card-img {
+      height: 180px; background: var(--rose);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .card-body { padding: 22px; }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--brown); margin-bottom: 4px;
+    }
+    .card-name-th { font-size: 0.85rem; color: var(--gold); margin-bottom: 8px; }
+    .card-desc { font-size: 0.82rem; color: #8a6a5a; line-height: 1.6; margin-bottom: 16px; }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .price { font-size: 1.1rem; font-weight: 500; color: var(--brown); }
+    .add-btn {
+      width: 34px; height: 34px;
+      background: var(--brown); color: var(--cream);
+      border: none; cursor: pointer; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.3s;
+    }
+    .add-btn:hover { background: var(--gold); }
+
+    /* ───── ABOUT ───── */
+    #about {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      height: 460px; background: var(--rose);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12rem;
+      position: relative;
+    }
+    .about-visual::after {
+      content: '';
+      position: absolute; bottom: -20px; right: -20px;
+      width: 160px; height: 160px;
+      border: 2px solid var(--gold); z-index: -1;
+    }
+    .about-text p {
+      font-size: 1rem; line-height: 1.9; color: #7a5c4a; margin-bottom: 20px;
+    }
+    .stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px;
+    }
+    .stat { border-left: 3px solid var(--gold); padding-left: 20px; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; color: var(--brown);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--gold); letter-spacing: 1px; }
+
+    /* ───── CONTACT ───── */
+    #contact { background: var(--brown); color: var(--cream); }
+    #contact .section-title { color: var(--cream); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    }
+    .contact-info p {
+      font-size: 0.95rem; line-height: 2; opacity: 0.85;
+    }
+    .contact-info strong { color: var(--gold); }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .contact-form input,
+    .contact-form textarea {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(200,151,74,0.4);
+      padding: 14px 18px;
+      color: var(--cream);
+      font-family: 'Sarabun', sans-serif; font-size: 0.9rem;
+      outline: none; resize: none;
+      transition: border-color 0.3s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--gold); }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(253,246,236,0.4); }
+    .btn-gold {
+      background: var(--gold); color: var(--dark);
+      padding: 14px 36px; border: none; cursor: pointer;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase;
+      transition: opacity 0.3s, transform 0.2s; align-self: flex-start;
+    }
+    .btn-gold:hover { opacity: 0.85; transform: translateY(-2px); }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--dark); color: rgba(253,246,236,0.6);
+      text-align: center; padding: 30px 60px;
+      font-size: 0.8rem; letter-spacing: 1px;
+    }
+    footer span { color: var(--gold); }
+
+    /* ───── CART BADGE ───── */
+    .cart-badge {
+      position: fixed; bottom: 36px; right: 36px;
+      background: var(--brown); color: var(--cream);
+      width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(92,61,46,0.35);
+      transition: transform 0.3s;
+      z-index: 200;
+    }
+    .cart-badge:hover { transform: scale(1.1); }
+    .cart-count {
+      position: absolute; top: -4px; right: -4px;
+      background: var(--gold); color: var(--dark);
+      width: 22px; height: 22px; border-radius: 50%;
+      font-size: 0.7rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ───── TOAST ───── */
+    .toast {
+      position: fixed; bottom: 110px; right: 36px;
+      background: var(--brown); color: var(--cream);
+      padding: 12px 24px; font-size: 0.85rem;
+      opacity: 0; transform: translateY(10px);
+      transition: all 0.4s; pointer-events: none; z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ───── ANIMATIONS ───── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-20px); }
+    }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { height: 300px; }
+      .hero-emoji { font-size: 8rem; }
+      section { padding: 70px 24px; }
+      #about { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Farine <span>Bakery</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">เมนู / Menu</a></li>
+    <li><a href="#about">เกี่ยวกับเรา / About</a></li>
+    <li><a href="#contact">ติดต่อ / Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-tag">Artisan Bakery · Bangkok · เบเกอรี่ฝีมือ</p>
+    <h1 class="hero-title">
+      อบด้วย<em>ใจ</em><br/>
+      Baked with <em>Love</em>
+    </h1>
+    <p class="hero-sub">
+      เบเกอรี่อบสดใหม่ทุกวัน ด้วยส่วนผสมคุณภาพ และสูตรลับที่ส่งต่อกันมา<br/>
+      Fresh artisan bakes crafted daily with premium ingredients and time-honored recipes.
+    </p>
+    <div>
+      <a href="#menu" class="btn">ดูเมนู / Menu</a>
+      <a href="#contact" class="btn btn-outline">สั่งจอง / Order</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-emoji">🥐</div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <p class="section-label">Our Menu · เมนูของเรา</p>
+  <h2 class="section-title">สินค้าของเรา<br/><em style="font-family:'Playfair Display',serif;font-style:italic;font-size:0.75em;color:var(--gold)">What We Bake</em></h2>
+
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterMenu('all', this)">ทั้งหมด / All</button>
+    <button class="tab" onclick="filterMenu('bread', this)">ขนมปัง / Bread</button>
+    <button class="tab" onclick="filterMenu('cake', this)">เค้ก / Cake</button>
+    <button class="tab" onclick="filterMenu('pastry', this)">เพสตรี้ / Pastry</button>
+    <button class="tab" onclick="filterMenu('drink', this)">เครื่องดื่ม / Drinks</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">🧁</div>
+  <div class="about-text">
+    <p class="section-label">Our Story · เรื่องของเรา</p>
+    <h2 class="section-title">ทำด้วยความรัก<br/><em style="font-family:'Playfair Display',serif;font-style:italic;font-size:0.75em;color:var(--gold)">Made with Passion</em></h2>
+    <p>
+      Farine Bakery เปิดมาตั้งแต่ปี 2018 ด้วยความตั้งใจที่จะนำขนมอบอร์ติซาน คุณภาพสูงมาสู่คนไทย ทุกชิ้นอบสดใหม่ทุกเช้า ไม่มีสารกันบูด
+    </p>
+    <p>
+      Founded in 2018, Farine Bakery brings artisan-quality baked goods to Bangkok. Every item is made fresh each morning using locally sourced ingredients — no preservatives, ever.
+    </p>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">ปีประสบการณ์ / Years</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">เมนู / Menu Items</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">อบสด / Fresh Daily</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">★ 4.9</div>
+        <div class="stat-label">คะแนนรีวิว / Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get In Touch · ติดต่อเรา</p>
+  <h2 class="section-title">จองและสอบถาม<br/><em style="font-family:'Playfair Display',serif;font-style:italic;font-size:0.75em;color:var(--gold)">Reservations & Enquiries</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p><strong>📍 ที่อยู่ / Address</strong><br/>
+        123 ถนนสุขุมวิท ซอย 11<br/>
+        Sukhumvit Soi 11, Bangkok 10110</p>
+      <p><strong>⏰ เวลาทำการ / Hours</strong><br/>
+        จันทร์–ศุกร์ Mon–Fri: 07:00–20:00<br/>
+        เสาร์–อาทิตย์ Sat–Sun: 08:00–21:00</p>
+      <p><strong>📞 โทร / Phone</strong><br/>
+        02-XXX-XXXX &nbsp;|&nbsp; 08X-XXX-XXXX</p>
+      <p><strong>📱 LINE / Instagram</strong><br/>
+        @farinebakery</p>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="ชื่อ-นามสกุล / Full Name" />
+      <input type="email" placeholder="อีเมล / Email" />
+      <input type="text" placeholder="เบอร์โทร / Phone Number" />
+      <textarea rows="4" placeholder="ข้อความ / Message (สั่งจอง / Order details...)"></textarea>
+      <button class="btn-gold" onclick="submitForm()">ส่งข้อความ / Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 <span>Farine Bakery</span> · อบด้วยใจ / Baked with Love · Bangkok, Thailand
+</footer>
+
+<!-- CART -->
+<div class="cart-badge" onclick="alert('🛒 ตะกร้าของคุณ: ' + cartCount + ' รายการ')">
+  🛒
+  <span class="cart-count" id="cartCount">0</span>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const menuItems = [
+    { id:1, name:'Croissant', th:'ครัวซองต์', cat:'pastry', price:65, emoji:'🥐', desc:'เนยแท้ อบกรอบทุกชั้น / Buttery layers, baked golden' },
+    { id:2, name:'Pain au Chocolat', th:'ปังช็อกโกแลต', cat:'pastry', price:75, emoji:'🍫', desc:'ดาร์กช็อกโกแลตในแป้งพัฟ / Dark chocolate in puff pastry' },
+    { id:3, name:'Sourdough Loaf', th:'ขนมปังเปรี้ยว', cat:'bread', price:180, emoji:'🍞', desc:'หมักนาน 24 ชม. / 24-hour fermented starter' },
+    { id:4, name:'Matcha Cake', th:'เค้กมัทฉะ', cat:'cake', price:220, emoji:'🍰', desc:'มัทฉะแท้จากญี่ปุ่น / Premium Japanese matcha' },
+    { id:5, name:'Cinnamon Roll', th:'ซินนามอนโรล', cat:'pastry', price:85, emoji:'🌀', desc:'ไส้อบเชย ราดครีมชีส / Cinnamon filled, cream cheese glazed' },
+    { id:6, name:'Lemon Tart', th:'ทาร์ตเลมอน', cat:'cake', price:130, emoji:'🍋', desc:'เปรี้ยวสดชื่น ครีมเลมอนแท้ / Zesty fresh lemon curd' },
+    { id:7, name:'Baguette', th:'บาแกตต์', cat:'bread', price:90, emoji:'🥖', desc:'กรอบนอกนุ่มใน อบสดทุกเช้า / Crispy crust, soft crumb' },
+    { id:8, name:'Latte', th:'ลาเต้', cat:'drink', price:95, emoji:'☕', desc:'เมล็ดกาแฟคัดพิเศษ นมสดไทย / Specialty beans, fresh Thai milk' },
+    { id:9, name:'Strawberry Cake', th:'เค้กสตรอเบอรี่', cat:'cake', price:240, emoji:'🍓', desc:'สตรอเบอรี่สด วิปครีมฝรั่งเศส / Fresh strawberries & French cream' },
+    { id:10, name:'Croissant Sandwich', th:'แซนด์วิชครัวซองต์', cat:'bread', price:120, emoji:'🥪', desc:'ไข่ดาว เบคอน ชีสละลาย / Egg, bacon & melted cheese' },
+    { id:11, name:'Mango Smoothie', th:'มะม่วงปั่น', cat:'drink', price:85, emoji:'🥭', desc:'มะม่วงไทยแท้ 100% / 100% Thai mango' },
+    { id:12, name:'Éclair', th:'เอแคลร์', cat:'pastry', price:95, emoji:'🍮', desc:'ครีมวานิลลา เคลือบช็อกโกแลต / Vanilla cream, chocolate glaze' },
+  ];
+
+  let cartCount = 0;
+
+  function renderMenu(filter) {
+    const grid = document.getElementById('menuGrid');
+    const items = filter === 'all' ? menuItems : menuItems.filter(i => i.cat === filter);
+    grid.innerHTML = items.map(item => `
+      <div class="card">
+        <div class="card-img">${item.emoji}</div>
+        <div class="card-body">
+          <div class="card-name">${item.name}</div>
+          <div class="card-name-th">${item.th}</div>
+          <div class="card-desc">${item.desc}</div>
+          <div class="card-footer">
+            <span class="price">฿${item.price}</span>
+            <button class="add-btn" onclick="addCart('${item.th}')">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenu(cat);
+  }
+
+  function addCart(name) {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    showToast('เพิ่ม ' + name + ' ลงตะกร้าแล้ว ✓');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function submitForm() {
+    showToast('ส่งข้อความเรียบร้อยแล้ว! We\'ll contact you soon ✓');
+  }
+
+  renderMenu('all');
+</script>
+</body>
+</html>
